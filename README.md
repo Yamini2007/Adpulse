@@ -12,6 +12,11 @@ All demo and mock data is synthetic. **Google Ads live mode has not been verifie
 - **Python (`analytics-service/`)** owns `daily_metrics`, `raw_payloads`, and `alerts` in PostgreSQL, plus raw ingestion documents in MongoDB (`adpulse.ingestions`). It runs idempotent ingestion, explainable anomaly detection (% change + z-score), and optimization recommendations. Port 8000 is not published in Docker Compose and all `/api/v1/*` routes require `X-Internal-Secret` when `ANALYTICS_INTERNAL_SECRET` is set.
 - **Angular (`frontend/`)** provides Login/Register, Dashboard (date/region filters, Chart.js trend chart, **Load sample data**), Campaigns & Advertisers management, Campaign Details (per-campaign chart), Alerts (NEW/READ/RESOLVED + history), Recommendations, Regional Analysis, and Integration Settings.
 - **dbt (`dbt/`)** provides version-controlled staging and mart views (`stg_daily_metrics`, `campaign_performance`) with schema tests.
+<img width="937" height="862" alt="image" src="https://github.com/user-attachments/assets/b3bbfd4e-ac36-4ceb-b81c-3c99a0bfdd09" />
+<img width="922" height="852" alt="image" src="https://github.com/user-attachments/assets/fde66b07-2342-47c3-877e-22c4ba7c0c6b" />
+<img width="928" height="632" alt="image" src="https://github.com/user-attachments/assets/aa300563-9c4b-4812-ae59-6ced526a67f4" />
+
+
 
 ## Quick Start (Windows, Docker Desktop)
 
