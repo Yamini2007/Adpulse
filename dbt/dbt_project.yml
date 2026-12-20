@@ -1,0 +1,6 @@
+name: adpulse
+version: "1.0"
+profile: adpulse
+models:
+  adpulse:
+    +materialized: view

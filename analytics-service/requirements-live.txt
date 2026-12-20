@@ -1,0 +1,2 @@
+# Only for GOOGLE_ADS_MODE=live
+google-ads

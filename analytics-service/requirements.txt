@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+sqlalchemy>=2.1
+httpx
+pytest
+psycopg[binary]
+pymongo
+mongomock

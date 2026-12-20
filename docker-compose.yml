@@ -1,0 +1,71 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: adpulse
+      POSTGRES_DB: adpulse
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set it in .env}"
+    volumes:
+      - pg:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U adpulse"]
+      interval: 3s
+      retries: 20
+
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 15
+
+  api:
+    build: ./analytics-service
+    environment:
+      DATABASE_URL: postgresql://adpulse:${POSTGRES_PASSWORD}@postgres:5432/adpulse
+      MONGO_URL: mongodb://mongo:27017
+      GOOGLE_ADS_MODE: mock
+      ANALYTICS_INTERNAL_SECRET: ${ANALYTICS_INTERNAL_SECRET:?set it in .env}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\""]
+      interval: 5s
+      retries: 15
+
+  backend:
+    build: ./backend
+    environment:
+      JDBC_URL: jdbc:postgresql://postgres:5432/adpulse
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?set it in .env}
+      ANALYTICS_URL: http://api:8000
+    
+      ANALYTICS_INTERNAL_SECRET: ${ANALYTICS_INTERNAL_SECRET:?set it in .env}
+      SPRING_FLYWAY_BASELINE_ON_MIGRATE: "true"
+      SPRING_FLYWAY_BASELINE_VERSION: "0"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  web:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:4200:80"
+
+volumes:
+  pg: {}
+  mongo: {}

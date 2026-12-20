@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.local
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.db
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Java
+target/
+
+# dbt
+dbt/target/
+dbt/logs/
+
+# Logs and editor files
+*.log
+api-log.txt
+.idea/
+.vscode/
+*.zip

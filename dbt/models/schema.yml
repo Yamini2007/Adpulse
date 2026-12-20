@@ -1,0 +1,19 @@
+version: 2
+sources:
+  - name: app
+    schema: public
+    tables:
+      - name: daily_metrics
+        description: One row per campaign per day, written by the FastAPI service.
+models:
+  - name: stg_daily_metrics
+    columns:
+      - name: campaign
+        data_tests: [not_null]
+      - name: day
+        data_tests: [not_null]
+  - name: campaign_performance
+    description: Totals and ratios per campaign.
+    columns:
+      - name: campaign
+        data_tests: [not_null, unique]

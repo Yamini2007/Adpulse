@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>AdPulse</title>
+<style>body{font:15px system-ui;max-width:960px;margin:auto;padding:16px}table{border-collapse:collapse;width:100%;margin-bottom:24px}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left}div{overflow-x:auto}</style>
+<h1>AdPulse</h1><button id="b">Load demo data</button><div id="out"></div>
+<script>
+const f=v=>typeof v==="number"?+v.toFixed(2):v??"–";
+function table(title,rows,cols){const h=document.createElement("h2");h.textContent=title;const t=document.createElement("table");
+[cols,...rows.map(r=>cols.map(c=>f(r[c])))].forEach((r,i)=>{const tr=t.insertRow();r.forEach(v=>tr.appendChild(document.createElement(i?"td":"th")).textContent=v)});out.append(h,t)}
+const out=document.getElementById("out");
+async function load(){const d=await(await fetch("/api/v1/dashboard")).json();out.replaceChildren();
+if(!d.daily||!Object.keys(d.daily).length){out.textContent="No data yet.";return}
+const m=["impressions","clicks","conversions","cost","revenue","ctr","cpc","cpa","roas"],list=o=>Object.entries(o).map(([name,v])=>({name,...v}));
+table("Totals",[d.totals],m);table("Alerts",d.alerts,["campaign","severity","reason","observed","expected","action"]);
+table("Campaigns",list(d.campaigns),["name",...m]);table("Regions",list(d.regions),["name",...m])}
+document.getElementById("b").onclick=async()=>{await fetch("/api/v1/demo",{method:"POST"});load()};load();
+</script>

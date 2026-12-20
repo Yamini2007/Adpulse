@@ -1,0 +1,12 @@
+# Interview notes
+- Why both % change and z-score? Percentage ignores normal noise; z-score alone flags tiny changes in very stable data.
+- What is idempotent ingestion? The (campaign, day) primary key with upsert means retries never double count.
+- Why ratio of totals for CTR/ROAS? Averaging daily ratios gives small days too much weight.
+- Limitation: no weekday seasonality handling; only the latest day is evaluated.
+- How does Angular reach the API? HttpClient calls /api; the dev server proxies it to FastAPI on port 8000.
+- Why an adapter for Google Ads? Mock and live return the same row shape, so ingestion does not care which ran.
+- What if Google Ads fails? The API returns 502 with a short message and writes nothing.
+- Why cost_micros / 1e6? Google Ads reports money in millionths of the currency unit.
+- Why PostgreSQL and MongoDB? Metrics need keys and SQL totals; raw payloads are flexible documents kept for debugging.
+- What if the SQL write fails after Mongo succeeds? The raw document remains; there is no cross-database transaction. Retrying is safe for metrics because of the upsert.
+- What does dbt add? Version-controlled SQL views with tests, separate from application code.
